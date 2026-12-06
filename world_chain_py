@@ -1,0 +1,39 @@
+p = int(input())
+n = int(input())
+w = input().split()
+
+seen = set()
+prev = ''
+long = ''
+lost = False
+
+for i in range(n):
+
+    word = w[i]
+    w = word.lower()
+    reason = ''
+
+    if len(word) < 3:
+        reason = "TOO SHORT"
+
+    elif i > 0 and w[0] != prev:
+        reason = "WRONG START"
+
+    elif w in seen:
+        reason = "REPEATED"
+
+    if reason:
+        player = (i % p) + 1
+        print("Player", player, "loses at turn",
+              str(i + 1) + ":", reason)
+        lost = True
+        break
+
+    seen.add(w)
+    prev = w[-1]
+
+    if len(word) > len(long):
+        long = word
+
+if not lost:
+    print("No one lost. Longest word:", long)
